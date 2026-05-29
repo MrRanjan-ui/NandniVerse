@@ -11,7 +11,8 @@ document.addEventListener("DOMContentLoaded", () => {
     initMobileNav();
     initGSAPAnimations();
     initVedicOracle();
-    initMythologyQuiz();
+    initVedicLeadershipGrader();
+    initCallBookingWidget();
     initNewsletter();
 });
 
@@ -35,9 +36,7 @@ function initCustomCursor() {
         cursor.style.top = `${mouseY}px`;
     });
 
-    // Smooth following motion using animation loop
     function updateFollower() {
-        // Linear interpolation
         followX += (mouseX - followX) * 0.15;
         followY += (mouseY - followY) * 0.15;
         
@@ -48,18 +47,33 @@ function initCustomCursor() {
     }
     updateFollower();
 
-    // Hover effect binders
-    const hoverElements = document.querySelectorAll("a, button, .oracle-card, .quiz-option, .social-icon, .btn");
-    hoverElements.forEach(el => {
-        el.addEventListener("mouseenter", () => {
-            cursor.classList.add("hovered");
-            follower.classList.add("hovered");
+    // Event Binders
+    function bindHoverEffects() {
+        const hoverElements = document.querySelectorAll("a, button, select, textarea, .oracle-card, .quiz-option, .social-icon, .btn, .booking-service-item, .calendar-day, .time-slot");
+        hoverElements.forEach(el => {
+            // Remove existing to avoid double-binding if called multiple times
+            el.removeEventListener("mouseenter", addHoverClass);
+            el.removeEventListener("mouseleave", removeHoverClass);
+            
+            el.addEventListener("mouseenter", addHoverClass);
+            el.addEventListener("mouseleave", removeHoverClass);
         });
-        el.addEventListener("mouseleave", () => {
-            cursor.classList.remove("hovered");
-            follower.classList.remove("hovered");
-        });
-    });
+    }
+
+    function addHoverClass() {
+        cursor.classList.add("hovered");
+        follower.classList.add("hovered");
+    }
+
+    function removeHoverClass() {
+        cursor.classList.remove("hovered");
+        follower.classList.remove("hovered");
+    }
+
+    bindHoverEffects();
+
+    // Expose binding globally for dynamically loaded elements
+    window.bindCursorHover = bindHoverEffects;
 }
 
 /* ==========================================================================
@@ -95,7 +109,6 @@ function initParticleSystem() {
             this.alpha = Math.random() * 0.5 + 0.15;
             this.fadeSpeed = Math.random() * 0.005 + 0.002;
             
-            // Saffron/Gold color palette
             const hues = [28, 36, 42]; // Saffron, amber, gold
             this.hue = hues[Math.floor(Math.random() * hues.length)];
         }
@@ -105,10 +118,9 @@ function initParticleSystem() {
             this.y += this.speedY;
             this.alpha -= this.fadeSpeed;
 
-            // Out of bounds or faded out -> reset
             if (this.y < -10 || this.x < -10 || this.x > width + 10 || this.alpha <= 0) {
                 this.reset();
-                this.y = height + 10; // start at the bottom again
+                this.y = height + 10;
             }
         }
 
@@ -124,19 +136,15 @@ function initParticleSystem() {
         }
     }
 
-    // Populate particles
     for (let i = 0; i < maxParticles; i++) {
         particles.push(new Particle());
     }
 
     function animate() {
         ctx.clearRect(0, 0, width, height);
-        
-        // Add subtle cosmic dark background mesh
         ctx.fillStyle = "rgba(7, 7, 10, 0.05)";
         ctx.fillRect(0, 0, width, height);
 
-        // Draw and update particles
         particles.forEach((p) => {
             p.update();
             p.draw();
@@ -160,7 +168,6 @@ function initMobileNav() {
         drawer.classList.toggle("open");
         toggle.classList.toggle("active");
         
-        // Animated hamburger morphing
         const bars = toggle.querySelectorAll(".bar");
         if (drawer.classList.contains("open")) {
             bars[0].style.transform = "rotate(45deg) translate(5px, 6px)";
@@ -189,29 +196,26 @@ function initMobileNav() {
    4. GSAP ScrollTrigger Configurations
    ========================================================================== */
 function initGSAPAnimations() {
-    // Header Blur change on scroll
     ScrollTrigger.create({
         start: "top -50",
         onEnter: () => document.querySelector(".header").classList.add("scrolled"),
         onLeaveBack: () => document.querySelector(".header").classList.remove("scrolled"),
     });
 
-    // Fade-in/Up animation triggers for section titles
     gsap.utils.toArray(".section-header").forEach(header => {
         gsap.from(header, {
             scrollTrigger: {
                 trigger: header,
-                start: "top 80%",
+                start: "top 85%",
                 toggleActions: "play none none none"
             },
             opacity: 0,
-            y: 40,
-            duration: 1,
+            y: 35,
+            duration: 0.9,
             ease: "power3.out"
         });
     });
 
-    // Hero Section Parallax scaling of the Celestial Wheel
     gsap.to(".wheel-outer", {
         scrollTrigger: {
             trigger: "#hero",
@@ -237,12 +241,12 @@ function initGSAPAnimations() {
         ease: "none"
     });
 
-    // Horizontal Scrolling Yugas Timeline (Desktop Only)
+    // Horizontal Scrolling Timeline (Desktop Only)
     const yugasSection = document.querySelector(".yugas-scroll-container");
     const yugasWrapper = document.querySelector(".yugas-wrapper");
     const panels = gsap.utils.toArray(".yuga-panel");
 
-    if (window.innerWidth > 768) {
+    if (window.innerWidth > 768 && yugasWrapper && yugasSection) {
         gsap.to(yugasWrapper, {
             x: () => -(yugasWrapper.scrollWidth - window.innerWidth),
             ease: "none",
@@ -256,7 +260,6 @@ function initGSAPAnimations() {
             }
         });
 
-        // Add active scaling effects to content within the timeline
         panels.forEach(panel => {
             const content = panel.querySelector(".panel-content");
             if (content) {
@@ -266,7 +269,7 @@ function initGSAPAnimations() {
                     duration: 0.8,
                     scrollTrigger: {
                         trigger: panel,
-                        containerAnimation: gsap.actions ? gsap.actions[0] : null, // Coordinate with parent timeline
+                        containerAnimation: gsap.actions ? gsap.actions[0] : null,
                         start: "left 80%",
                         toggleActions: "play reverse play reverse"
                     }
@@ -275,7 +278,6 @@ function initGSAPAnimations() {
         });
     }
 
-    // Active Navbar highlighting based on scrolling sections
     const navLinks = document.querySelectorAll(".nav-link");
     const sections = document.querySelectorAll("section");
 
@@ -351,21 +353,17 @@ function initVedicOracle() {
     function drawCard() {
         if (isFlipped) return;
 
-        // Choose a random Shloka excluding current if possible
         const randomIndex = Math.floor(Math.random() * SHLOKA_DATABASE.length);
         const data = SHLOKA_DATABASE[randomIndex];
 
-        // Populate front details
         sourceEl.textContent = data.source;
         sanskritEl.innerHTML = data.sanskrit;
         translationEl.textContent = data.translation;
         wisdomEl.innerHTML = `<strong class="wisdom-label">Modern Takeaway:</strong> ${data.wisdom}`;
 
-        // 3D Flip Anim
         card.classList.add("flipped");
         isFlipped = true;
         
-        // Toggle Buttons display
         drawBtn.style.opacity = "0.5";
         drawBtn.disabled = true;
     }
@@ -376,68 +374,85 @@ function initVedicOracle() {
         card.classList.remove("flipped");
         isFlipped = false;
 
-        // Enable draw action again
         setTimeout(() => {
             drawBtn.style.opacity = "1";
             drawBtn.disabled = false;
         }, 600);
     }
 
-    // Event Binders
     card.addEventListener("click", () => {
         if (!isFlipped) drawCard();
     });
 
     drawBtn.addEventListener("click", drawCard);
     redrawBtn.addEventListener("click", (e) => {
-        e.stopPropagation(); // Avoid triggering card click handler
+        e.stopPropagation();
         resetCard();
-        setTimeout(drawCard, 850); // Flip back, load new, flip front again
+        setTimeout(drawCard, 850);
     });
 }
 
 /* ==========================================================================
-   6. Interactive Mythology Trivia Quiz Logic
+   6. Scenario-Based Vedic Leadership Grader Logic
    ========================================================================== */
-const QUIZ_QUESTIONS = [
+const GRADER_QUESTIONS = [
     {
-        question: "Which sacred bow did Lord Rama string to win Mother Sita's hand in marriage during the Svayamvara?",
-        options: ["Pinaka", "Gandiva", "Sharanga", "Vijaya"],
-        answer: 0,
-        explanation: "Pinaka is the legendary bow of Lord Shiva, given to King Janaka. None of the other princes could even lift it, but Lord Rama easily strung and snapped it, demonstrating his divine stature."
-    },
-    {
-        question: "Who is credited with writing down the epic Mahabharata as sage Vyasa dictated it?",
-        options: ["Sage Valmiki", "Lord Ganesha", "Devarshi Narada", "Sage Vishwamitra"],
+        question: "A competitor is launching heavily funded, highly deceptive campaign ads that target your core client base directly. Relying on Lord Krishna's instructions to Arjuna, what is your strategic stance?",
+        options: [
+            "Retreat, consolidate current loyal clients, and wait for the storm to blow over.",
+            "Formulate an intensive, fact-based response campaign. Face the conflict head-on.",
+            "Incorporate similar unethical marketing tactics to sabotage their operations in return."
+        ],
         answer: 1,
-        explanation: "Lord Ganesha agreed to write the Mahabharata on the condition that Sage Vyasa dictate the verses continuously without pausing. Vyasa agreed, counter-proposing that Ganesha must fully comprehend every verse before writing it down."
+        explanation: "Krishna's core teaching in the Bhagavad Gita emphasizes facing righteous battles (Dharma-Yuddha) directly, rather than fleeing. However, the fight must stay anchored in absolute ethical principles and truth, avoiding degrading self-conduct."
     },
     {
-        question: "Which celestial bird sacrificed its wings and life in an attempt to protect Sita from being abducted by Ravana?",
-        options: ["Garuda", "Sampati", "Jatayu", "Kagbhusundi"],
-        answer: 2,
-        explanation: "Jatayu, the noble vulture king, witnessed Ravana forcibly carrying Sita to Lanka. Knowing he was outmatched, he fought Ravana bravely to hold him back, sacrificing his life in absolute righteous duty (Dharma)."
-    },
-    {
-        question: "Who was the architect who designed and constructed the beautiful magical assembly hall (Maya Sabha) for the Pandavas at Indraprastha?",
-        options: ["Vishwakarma", "Mayasura", "Sage Bharadwaja", "Bhrigu"],
+        question: "Your corporate cash reserves are dangerously depleted. A wealthy conglomerate offers a massive capital investment, but they demand that you integrate their questionable, non-transparent labor metrics. Based on Chanakya's Arthashastra, what do you do?",
+        options: [
+            "Accept the deal immediately to survive. Ethical metrics can be fixed once cash flow stabilizes.",
+            "Refuse the capital completely. Re-structure operations organically to ensure value integrity.",
+            "Accept the capital but run parallel secret books to bypass their non-transparent requirements."
+        ],
         answer: 1,
-        explanation: "Mayasura, the king of the Danavas, constructed the Maya Sabha in gratitude to Arjuna and Krishna for saving him during the burning of the Khandava forest. The hall was famous for its optical illusions, confusing water with land."
+        explanation: "Chanakya teaches that the core strength of an organization (Kosa and Danda) is entirely anchored in its ethical foundation (Dharma). Bad alliances with corrupt actors ultimately dilute internal systems, causing systemic long-term collapse."
     },
     {
-        question: "In the battle of Mahabharata, what is the name of Lord Krishna's divine conch shell (Shankha)?",
-        options: ["Devadatta", "Panchajanya", "Paundra", "Anantavijaya"],
+        question: "A long-time loyal executive makes an enormous oversight that leaks highly secure client data. While it was not malicious, it was a severe operational failure. What is the correct Dharmic path of correction?",
+        options: [
+            "Cover up the error internally due to their long years of service and loyalty.",
+            "Institute strict accountability: disclose the leak publicly, audit systems, and reassign the executive.",
+            "Terminate the executive immediately to make an example, ignoring past loyalty."
+        ],
         answer: 1,
-        explanation: "Lord Krishna's conch shell is Panchajanya. Arjuna's is Devadatta, and Yudhisthira's is Anantavijaya. The sounding of Panchajanya struck terror into the hearts of the Kaurava army, signaling the rise of righteousness."
+        explanation: "Righteous leadership demands that you balance mercy (Daya) with absolute structural accountability. Dharma requires transparency to those harmed (the clients), corrective systemic audit, and reassignment, avoiding both nepotism and cruel punishment."
+    },
+    {
+        question: "Your team has invested weeks of exhaustive labor into launching a revolutionary product, but it suffers an immediate failure due to bad market timing. The team is demotivated. How do you re-align focus based on Nishkama Karma?",
+        options: [
+            "Blame the market variables, scrap the product immediately, and shift to a safe, low-risk project.",
+            "Remind the team that their value is anchored in the quality of their execution, not market results. Launch a retrospection loop.",
+            "Launch high-pressure daily sprints, warning that bonuses depend completely on saving the product."
+        ],
+        answer: 1,
+        explanation: "Nishkama Karma teaches that you are entitled to the work, not the fruits. By decoupling self-worth and operational focus from external outcomes, you eliminate anxiety and empower the team to execute review audits clearly."
+    },
+    {
+        question: "An urgent operating crisis strikes on multiple fronts simultaneously (PR leak, server crash, client dispute). How do you delegate tasks among your core team drawing from the strengths of the Pandavas?",
+        options: [
+            "Handle everything yourself to ensure perfect execution, while your team waits for orders.",
+            "Delegate based on the natural strengths and attributes of each individual executive.",
+            "Assign tasks randomly to ensure equal workload distribution across everyone."
+        ],
+        answer: 1,
+        explanation: "The Pandavas triumphed because Yudhishthira delegated roles by core natural attributes: Arjuna for high-skill tactical precision, Bhima for brute-force obstacle removal, Sahadeva for structural planning, and Nakula for diplomacy."
     }
 ];
 
-function initMythologyQuiz() {
+function initVedicLeadershipGrader() {
     let currentQuestionIndex = 0;
     let score = 0;
     let optionSelected = false;
 
-    // Dom Selectors
     const startScreen = document.getElementById("quiz-start-screen");
     const questionScreen = document.getElementById("quiz-question-screen");
     const resultScreen = document.getElementById("quiz-result-screen");
@@ -452,7 +467,6 @@ function initMythologyQuiz() {
     const currentQNum = document.getElementById("current-q-num");
     
     const feedbackBox = document.getElementById("quiz-feedback");
-    const feedbackIcon = document.getElementById("feedback-icon");
     const feedbackStatusText = document.getElementById("feedback-status-text");
     const feedbackExpText = document.getElementById("feedback-explanation-text");
     
@@ -462,7 +476,6 @@ function initMythologyQuiz() {
 
     if (!startScreen || !questionScreen || !resultScreen || !startBtn) return;
 
-    // Start Quiz action
     startBtn.addEventListener("click", () => {
         startScreen.classList.remove("active");
         questionScreen.classList.add("active");
@@ -473,17 +486,15 @@ function initMythologyQuiz() {
         currentQuestionIndex = index;
         optionSelected = false;
         
-        // Reset layouts
         nextBtn.disabled = true;
         feedbackBox.classList.remove("visible", "correct-feedback", "incorrect-feedback");
         optionsGroup.innerHTML = "";
 
-        const qData = QUIZ_QUESTIONS[index];
+        const qData = GRADER_QUESTIONS[index];
         questionText.textContent = qData.question;
         currentQNum.textContent = index + 1;
-        progressFill.style.width = `${((index + 1) / QUIZ_QUESTIONS.length) * 100}%`;
+        progressFill.style.width = `${((index + 1) / GRADER_QUESTIONS.length) * 100}%`;
 
-        // Render Options
         qData.options.forEach((optText, optIdx) => {
             const btn = document.createElement("button");
             btn.className = "quiz-option";
@@ -491,21 +502,22 @@ function initMythologyQuiz() {
             btn.addEventListener("click", () => selectOption(optIdx));
             optionsGroup.appendChild(btn);
         });
+
+        if (window.bindCursorHover) window.bindCursorHover();
     }
 
     function selectOption(selectedIdx) {
-        if (optionSelected) return; // Prevent multiple clicks
+        if (optionSelected) return;
         optionSelected = true;
 
-        const qData = QUIZ_QUESTIONS[currentQuestionIndex];
+        const qData = GRADER_QUESTIONS[currentQuestionIndex];
         const options = optionsGroup.querySelectorAll(".quiz-option");
         
         const isCorrect = (selectedIdx === qData.answer);
         if (isCorrect) score++;
 
-        // Highlight options
         options.forEach((btn, idx) => {
-            btn.disabled = true; // Disable further actions
+            btn.disabled = true;
             if (idx === qData.answer) {
                 btn.classList.add("correct");
                 btn.querySelector(".opt-indicator").innerHTML = '<i data-lucide="check"></i>';
@@ -515,18 +527,16 @@ function initMythologyQuiz() {
             }
         });
 
-        // Re-init lucide icons on dynamically created components
         if (window.lucide) window.lucide.createIcons();
 
-        // Render Feedback Box
         feedbackBox.classList.add("visible");
         if (isCorrect) {
             feedbackBox.classList.add("correct-feedback");
-            feedbackStatusText.textContent = "Righteous! Correct Answer.";
+            feedbackStatusText.textContent = "Strategic Alignment Confirmed!";
             feedbackStatusText.style.color = "var(--accent-green)";
         } else {
             feedbackBox.classList.add("incorrect-feedback");
-            feedbackStatusText.textContent = "Alas! Incorrect.";
+            feedbackStatusText.textContent = "Strategic Disalignment.";
             feedbackStatusText.style.color = "#ef4444";
         }
         feedbackExpText.textContent = qData.explanation;
@@ -535,7 +545,7 @@ function initMythologyQuiz() {
     }
 
     nextBtn.addEventListener("click", () => {
-        if (currentQuestionIndex + 1 < QUIZ_QUESTIONS.length) {
+        if (currentQuestionIndex + 1 < GRADER_QUESTIONS.length) {
             loadQuestion(currentQuestionIndex + 1);
         } else {
             showResults();
@@ -548,26 +558,24 @@ function initMythologyQuiz() {
         
         resultScore.textContent = score;
 
-        // Custom Ranks based on Score
         let rank = "";
         let desc = "";
 
         if (score === 5) {
-            rank = "Vedic Rishi (Sage)";
-            desc = "Supreme wisdom! Your deep insight into the ancient lore, characters, and metaphysics of Indian epics is absolute. You reside in the realm of truth.";
+            rank = "Vedic Prime Minister (Chanakya Rank)";
+            desc = "Flawless strategic alignment! You manage organizations with absolute ethical integrity and extreme strategic foresight, mirroring Chanakya's legendary principles.";
         } else if (score >= 3) {
-            rank = "Legend Seeker";
-            desc = "Admirable skill! You have studied the chronicles closely and possess deep awareness of core epics. The pathway to high sagehood is open to you.";
+            rank = "Righteous Strategist (Arjuna Rank)";
+            desc = "Strong tactical clarity! You understand your duty and face organizational hurdles directly, though minor refinements in balance will strengthen your execution.";
         } else {
-            rank = "Epic Pilgrim";
-            desc = "A good start! You have taken your first step into the infinite NandniVerse. Keep searching, reading, and listening to uncover ancient wisdom.";
+            rank = "Vedic Apprentice";
+            desc = "You have taken your first step. Your corporate decision-making tends to over-focus on short-term results. We strongly recommend booking a Vedic Strategy Consult to realign.";
         }
 
         resultRank.textContent = rank;
         resultRankDesc.textContent = desc;
     }
 
-    // Restart Quiz
     restartBtn.addEventListener("click", () => {
         score = 0;
         resultScreen.classList.remove("active");
@@ -577,7 +585,297 @@ function initMythologyQuiz() {
 }
 
 /* ==========================================================================
-   7. Newsletter Subscription Event Handling
+   7. Multi-Step Call Booking Widget Engine
+   ========================================================================== */
+function initCallBookingWidget() {
+    let currentStep = 1;
+    
+    // Booking choices state
+    let selectedServiceKey = "media";
+    let selectedServiceName = "Studios Growth Consultation";
+    let selectedServiceDuration = "30 Mins";
+    let selectedServicePrice = "Free Scrutiny";
+    
+    let selectedDateString = "";
+    let selectedTimeSlot = "";
+
+    // DOM Selectors
+    const stepIndicators = document.querySelectorAll(".booking-step");
+    const panelSlides = document.querySelectorAll(".booking-panel-slide");
+    
+    const serviceItems = document.querySelectorAll(".booking-service-item");
+    const serviceTriggers = document.querySelectorAll(".select-service-trigger");
+
+    const gotoStep2Btn = document.getElementById("booking-goto-step-2");
+    const gotoStep3Btn = document.getElementById("booking-goto-step-3");
+    
+    const backtoStep1Btn = document.getElementById("booking-backto-step-1");
+    const backtoStep2Btn = document.getElementById("booking-backto-step-2");
+    const backtoStep2ConfirmBtn = document.getElementById("booking-backto-step-2");
+
+    const confirmForm = document.getElementById("booking-confirm-form");
+    const successPanel = document.getElementById("booking-success-panel");
+    const restartBtn = document.getElementById("restart-booking-workflow-btn");
+    
+    // Calendar Element Selectors
+    const calendarDays = document.getElementById("calendar-days");
+    const calendarTitle = document.getElementById("calendar-title");
+    const prevMonthBtn = document.getElementById("prev-month-btn");
+    const nextMonthBtn = document.getElementById("next-month-btn");
+    const selectedDateLabel = document.getElementById("selected-date-label");
+    const slotsContainer = document.getElementById("slots-container");
+    const timeSlotsGrid = document.getElementById("time-slots");
+
+    // Summary Receipt Selectors
+    const summaryName = document.getElementById("summary-service-name");
+    const summaryDateTime = document.getElementById("summary-date-time");
+    const summaryPrice = document.getElementById("summary-price");
+    const receiptService = document.getElementById("receipt-service");
+    const receiptTime = document.getElementById("receipt-time");
+
+    if (!gotoStep2Btn || !gotoStep3Btn || !confirmForm) return;
+
+    // Service Select Event Binders
+    serviceItems.forEach(item => {
+        item.addEventListener("click", () => {
+            serviceItems.forEach(el => el.classList.remove("selected"));
+            item.classList.add("selected");
+            
+            selectedServiceKey = item.dataset.service;
+            selectedServiceName = item.dataset.name;
+            selectedServiceDuration = item.dataset.duration;
+            selectedServicePrice = item.dataset.price;
+        });
+    });
+
+    // Handle Service select triggers on main page cards
+    serviceTriggers.forEach(trigger => {
+        trigger.addEventListener("click", () => {
+            const targetService = trigger.dataset.service;
+            const correspondingItem = document.querySelector(`.booking-service-item[data-service="${targetService}"]`);
+            if (correspondingItem) {
+                correspondingItem.click();
+            }
+        });
+    });
+
+    // Nav Steps transitions
+    function transitionToStep(targetStep) {
+        currentStep = targetStep;
+        
+        // Update Indicator Steps
+        stepIndicators.forEach((indicator, idx) => {
+            const stepIdx = idx + 1;
+            indicator.classList.remove("active", "completed");
+            
+            if (stepIdx === currentStep) {
+                indicator.classList.add("active");
+            } else if (stepIdx < currentStep) {
+                indicator.classList.add("completed");
+            }
+        });
+
+        // Toggle slides display
+        panelSlides.forEach(slide => slide.classList.remove("active"));
+        const targetPanel = document.getElementById(`booking-step-${currentStep}`);
+        if (targetPanel) {
+            targetPanel.classList.add("active");
+        }
+        
+        // Auto scroll viewport slightly to center booking widget
+        const bookingSection = document.getElementById("booking");
+        if (bookingSection && currentStep > 1) {
+            bookingSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    }
+
+    gotoStep2Btn.addEventListener("click", () => {
+        transitionToStep(2);
+        renderCalendar();
+    });
+
+    backtoStep1Btn.addEventListener("click", () => transitionToStep(1));
+    
+    gotoStep3Btn.addEventListener("click", () => {
+        // Populate Summary receipts fields
+        summaryName.textContent = selectedServiceName;
+        summaryPrice.textContent = selectedServicePrice;
+        summaryDateTime.textContent = `${selectedDateString} at ${selectedTimeSlot}`;
+        
+        transitionToStep(3);
+    });
+
+    if (backtoStep2Btn) {
+        backtoStep2Btn.addEventListener("click", () => transitionToStep(2));
+    }
+    if (backtoStep2ConfirmBtn) {
+        backtoStep2ConfirmBtn.addEventListener("click", () => transitionToStep(2));
+    }
+
+    // Dynamic Calendar Engine Setup
+    let currentMonth = new Date().getMonth();
+    let currentYear = new Date().getFullYear();
+    const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+    prevMonthBtn.addEventListener("click", () => {
+        const today = new Date();
+        if (currentYear > today.getFullYear() || (currentYear === today.getFullYear() && currentMonth > today.getMonth())) {
+            currentMonth--;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            renderCalendar();
+        }
+    });
+
+    nextMonthBtn.addEventListener("click", () => {
+        currentMonth++;
+        if (currentMonth > 11) {
+            currentMonth = 0;
+            currentYear++;
+        }
+        renderCalendar();
+    });
+
+    function renderCalendar() {
+        calendarTitle.textContent = `${MONTH_NAMES[currentMonth]} ${currentYear}`;
+        calendarDays.innerHTML = "";
+
+        const firstDayIndex = new Date(currentYear, currentMonth, 1).getDay();
+        const totalDays = new Date(currentYear, currentMonth + 1, 0).getDate();
+        
+        const today = new Date();
+
+        // Render Empty Buffer slots
+        for (let i = 0; i < firstDayIndex; i++) {
+            const empty = document.createElement("span");
+            empty.className = "calendar-day empty";
+            calendarDays.appendChild(empty);
+        }
+
+        // Render Actual Days
+        for (let day = 1; day <= totalDays; day++) {
+            const btn = document.createElement("button");
+            btn.className = "calendar-day";
+            btn.textContent = day;
+
+            const loopDate = new Date(currentYear, currentMonth, day);
+            
+            // Highlight today's date
+            if (day === today.getDate() && currentMonth === today.getMonth() && currentYear === today.getFullYear()) {
+                btn.classList.add("today");
+            }
+
+            // Disable past dates and weekends (Saturday/Sunday)
+            const isWeekend = (loopDate.getDay() === 0 || loopDate.getDay() === 6);
+            
+            // Set simple start limits (midnight comparison)
+            const todayReset = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+            if (loopDate < todayReset || isWeekend) {
+                btn.classList.add("disabled");
+                btn.disabled = true;
+            } else {
+                btn.addEventListener("click", () => selectDate(day, btn));
+            }
+
+            calendarDays.appendChild(btn);
+        }
+
+        // Lock step 3 navigation until a slot is chosen
+        gotoStep3Btn.disabled = true;
+        resetTimeSlots();
+
+        if (window.bindCursorHover) window.bindCursorHover();
+    }
+
+    function selectDate(day, element) {
+        // Highlight active calendar day
+        const days = calendarDays.querySelectorAll(".calendar-day");
+        days.forEach(el => el.classList.remove("active"));
+        element.classList.add("active");
+
+        const selectedDate = new Date(currentYear, currentMonth, day);
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        selectedDateString = selectedDate.toLocaleDateString('en-US', options);
+
+        selectedDateLabel.textContent = selectedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        
+        // Generate Slots
+        generateTimeSlots();
+    }
+
+    function resetTimeSlots() {
+        selectedDateLabel.textContent = "Select a Date";
+        slotsContainer.innerHTML = '<p class="select-date-prompt">Please select an active date from the calendar to inspect available times.</p>';
+    }
+
+    function generateTimeSlots() {
+        slotsContainer.innerHTML = "";
+        
+        const list = document.createElement("div");
+        list.className = "slots-grid";
+        
+        // Mock list of 5 premium professional slots
+        const MOCK_SLOTS = ["10:00 AM", "11:30 AM", "02:00 PM", "03:30 PM", "05:00 PM"];
+        
+        MOCK_SLOTS.forEach(time => {
+            const btn = document.createElement("button");
+            btn.className = "time-slot";
+            btn.textContent = time;
+            
+            btn.addEventListener("click", () => {
+                const slots = list.querySelectorAll(".time-slot");
+                slots.forEach(el => el.classList.remove("selected"));
+                btn.classList.add("selected");
+                
+                selectedTimeSlot = time;
+                gotoStep3Btn.disabled = false; // Unlock next slide
+            });
+
+            list.appendChild(btn);
+        });
+
+        slotsContainer.appendChild(list);
+        
+        if (window.bindCursorHover) window.bindCursorHover();
+    }
+
+    // Submit Booking Action Form
+    confirmForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        // Get Input elements
+        const nameInput = document.getElementById("client-name");
+        const emailInput = document.getElementById("client-email");
+        
+        if (!nameInput.value || !emailInput.value) return;
+
+        // Render Receipts confirmation banner
+        receiptService.textContent = selectedServiceName;
+        receiptTime.textContent = `${selectedDateString} at ${selectedTimeSlot}`;
+
+        // Toggle slides display
+        panelSlides.forEach(slide => slide.classList.remove("active"));
+        successPanel.classList.add("active");
+
+        // Set Step 3 progress indicator as completed
+        stepIndicators[2].classList.remove("active");
+        stepIndicators[2].classList.add("completed");
+    });
+
+    // Reset whole workflow
+    restartBtn.addEventListener("click", () => {
+        transitionToStep(1);
+        confirmForm.reset();
+        selectedDateString = "";
+        selectedTimeSlot = "";
+        gotoStep3Btn.disabled = true;
+    });
+}
+
+/* ==========================================================================
+   8. Newsletter Subscription Event Handling
    ========================================================================== */
 function initNewsletter() {
     const form = document.getElementById("newsletter-form");
@@ -591,7 +889,6 @@ function initNewsletter() {
         const input = document.getElementById("newsletter-email");
         if (!input.value) return;
 
-        // Simple smooth visual success fade
         form.style.opacity = "0";
         setTimeout(() => {
             form.style.display = "none";
