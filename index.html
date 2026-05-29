@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NandniVerse — Ancient Legends & Vedic Wisdom</title>
+    
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Explore the deep mysteries of Indian mythology, Ramayana secrets, Mahabharata legends, and Vedic wisdom at NandniVerse. Immersive timelines, Vedic Oracle, and interactive trivia.">
+    <meta name="keywords" content="NandniVerse, Indian Mythology, Vedic Wisdom, Mahabharata, Ramayana, Bhagavad Gita, Shlokas, Yugas, Ancient India">
+    <meta name="author" content="NandniVerse">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="NandniVerse — Ancient Legends & Vedic Wisdom">
+    <meta property="og:description" content="Enter a mystical digital sanctuary detailing the legends of the Yugas, ancient epics, and interactive moral wisdom.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1609137144814-7df35942f77b?q=80&w=1200&auto=format&fit=crop">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="NandniVerse — Ancient Legends & Vedic Wisdom">
+    <meta property="twitter:description" content="Enter a mystical digital sanctuary detailing the legends of the Yugas, ancient epics, and interactive moral wisdom.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Outfit:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Sound Toggle & Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-follower"></div>
+
+    <!-- Ambient Grid Canvas Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo" id="main-logo">
+                <span class="logo-accent">✦</span> NANDNIVERSE
+            </a>
+            
+            <nav class="nav">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#yugas" class="nav-link">The Yugas</a>
+                <a href="#oracle" class="nav-link">Temple of Wisdom</a>
+                <a href="#quiz" class="nav-link">Legend Quiz</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="https://www.youtube.com/@NandniVerse" target="_blank" class="btn btn-primary" id="youtube-cta">
+                    <i data-lucide="youtube"></i> Subscribe
+                </a>
+                <button class="mobile-nav-toggle" aria-label="Toggle navigation">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-drawer">
+        <nav class="mobile-nav">
+            <a href="#hero" class="mobile-link">Home</a>
+            <a href="#yugas" class="mobile-link">The Yugas</a>
+            <a href="#oracle" class="mobile-link">Temple of Wisdom</a>
+            <a href="#quiz" class="mobile-link">Legend Quiz</a>
+            <a href="#gallery" class="mobile-link">Gallery</a>
+            <a href="https://www.youtube.com/@NandniVerse" target="_blank" class="mobile-link highlight">
+                <i data-lucide="youtube"></i> Subscribe on YouTube
+            </a>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="section hero" id="hero">
+        <div class="glow-orb glow-1"></div>
+        <div class="glow-orb glow-2"></div>
+        
+        <div class="hero-content">
+            <span class="hero-tagline uppercase-spaced">✦ Decoding Sacred Mysteries ✦</span>
+            <h1 class="hero-title">
+                Unveiling The Secrets of <br>
+                <span class="text-gradient">Ancient Legends</span>
+            </h1>
+            <p class="hero-description">
+                Step into a mystical universe where ancient Indian mythology, timeless epic accounts, and deep Vedic moral philosophy converge. Experience the stories that shaped civilization, brought to life through modern digital canvas.
+            </p>
+            <div class="hero-actions-group">
+                <a href="#yugas" class="btn btn-outline glow-on-hover">Explore the Yugas</a>
+                <a href="#oracle" class="btn btn-gold">Consult the Oracle <i data-lucide="sparkles"></i></a>
+            </div>
+        </div>
+
+        <!-- Pinned / Animating Celestial Wheel -->
+        <div class="wheel-container">
+            <div class="wheel-outer">
+                <svg class="mandala-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Elegant Circular Mandala Shapes -->
+                    <circle cx="100" cy="100" r="95" stroke="rgba(217, 119, 6, 0.15)" stroke-width="1" fill="none" />
+                    <circle cx="100" cy="100" r="85" stroke="url(#gold-gradient)" stroke-width="1" fill="none" stroke-dasharray="4, 4" />
+                    <circle cx="100" cy="100" r="70" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1.5" fill="none" />
+                    
+                    <!-- Decorative Symmetrical Points -->
+                    <g stroke="url(#gold-gradient)" stroke-width="0.75" fill="none">
+                        <path d="M 100,5 A 95,95 0 0,1 195,100" />
+                        <path d="M 195,100 A 95,95 0 0,1 100,195" />
+                        <path d="M 100,195 A 95,95 0 0,1 5,100" />
+                        <path d="M 5,100 A 95,95 0 0,1 100,5" />
+                        
+                        <path d="M 100,20 L 100,180" />
+                        <path d="M 20,100 L 180,100" />
+                        <path d="M 43.4,43.4 L 156.6,156.6" />
+                        <path d="M 43.4,156.6 L 156.6,43.4" />
+                    </g>
+                    
+                    <!-- Nested Mandala Details -->
+                    <circle cx="100" cy="100" r="45" stroke="rgba(217, 119, 6, 0.3)" stroke-width="2" fill="none" />
+                    <polygon points="100,60 112,80 135,80 120,95 125,120 100,105 75,120 80,95 65,80 88,80" stroke="url(#gold-gradient)" stroke-width="1" fill="none" />
+                    <circle cx="100" cy="100" r="25" stroke="rgba(255, 255, 255, 0.2)" stroke-dasharray="2, 1" fill="none" />
+                    <circle cx="100" cy="100" r="10" fill="url(#gold-gradient)" opacity="0.8" />
+
+                    <!-- Gradients Definition -->
+                    <defs>
+                        <linearGradient id="gold-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#d97706" />
+                            <stop offset="50%" stop-color="#f59e0b" />
+                            <stop offset="100%" stop-color="#fbbf24" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <div class="wheel-core-glow"></div>
+        </div>
+
+        <div class="hero-scroll-indicator">
+            <span class="scroll-text">Scroll to enter yugas</span>
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Horizontal Pinned Yugas Section -->
+    <section class="yugas-scroll-container" id="yugas">
+        <div class="yugas-wrapper">
+            <!-- Intro Panel -->
+            <div class="yuga-panel yuga-intro">
+                <div class="yuga-intro-content">
+                    <span class="panel-tag">THE COSMIC CHRONOLOGY</span>
+                    <h2 class="panel-title">The Cycle of Four Yugas</h2>
+                    <p class="panel-desc">
+                        According to ancient Indian texts, cosmic time unfolds in four magnificent epochs (Yugas). Each represents a steady progression in human consciousness, virtue, and universal order. Scroll horizontally to traverse across time.
+                    </p>
+                    <div class="scroll-arrow">
+                        <span>Traverse Epochs</span>
+                        <i data-lucide="arrow-right" class="anim-bounce-horizontal"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Satya Yuga Panel -->
+            <div class="yuga-panel Satya" data-yuga="satya">
+                <div class="panel-bg-glow"></div>
+                <div class="panel-content">
+                    <div class="yuga-meta">
+                        <span class="yuga-number">01</span>
+                        <span class="yuga-badge satya-badge">GOLDEN AGE</span>
+                    </div>
+                    <h3 class="yuga-title">Satya Yuga</h3>
+                    <div class="yuga-duration"><i data-lucide="hourglass"></i> Duration: 1,728,000 Human Years</div>
+                    <p class="yuga-text">
+                        The age of absolute truth, virtue, and spiritual purity. Goodness reigns complete. Sages meditate for thousands of years in deep harmony with the cosmos, and the barrier between the human and divine is fully transparent.
+                    </p>
+                    <div class="yuga-highlights">
+                        <div class="hl-item">
+                            <span class="hl-icon">✦</span>
+                            <div>
+                                <strong>Core Virtue:</strong> Truth (Satya) and meditation (Dhyana)
+                            </div>
+                        </div>
+                        <div class="hl-item">
+                            <span class="hl-icon">✦</span>
+                            <div>
+                                <strong>Key Avatars:</strong> Matsya, Kurma, Varaha, Narasimha
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Treta Yuga Panel -->
+            <div class="yuga-panel Treta" data-yuga="treta">
+                <div class="panel-bg-glow"></div>
+                <div class="panel-content">
+                    <div class="yuga-meta">
+                        <span class="yuga-number">02</span>
+                        <span class="yuga-badge treta-badge">SILVER AGE</span>
+                    </div>
+                    <h3 class="yuga-title">Treta Yuga</h3>
+                    <div class="yuga-duration"><i data-lucide="hourglass"></i> Duration: 1,296,000 Human Years</div>
+                    <p class="yuga-text">
+                        Virtue declines by one quarter. The concepts of personal duty, sacrifice (Yajna), and structured society emerge. The world witnesses the supreme epic of the Ramayana, exemplifying ideal relationships and righteous leadership.
+                    </p>
+                    <div class="yuga-highlights">
+                        <div class="hl-item">
+                            <span class="hl-icon">✦</span>
+                            <div>
+                                <strong>Core Virtue:</strong> Duty (Dharma) and sacred sacrifice (Yajna)
+                            </div>
+                        </div>
+                        <div class="hl-item">
+                            <span class="hl-icon">✦</span>
+                            <div>
+                                <strong>Key Avatars:</strong> Lord Rama, Vamana, Parashurama
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dvapara Yuga Panel -->
+            <div class="yuga-panel Dvapara" data-yuga="dvapara">
+                <div class="panel-bg-glow"></div>
+                <div class="panel-content">
+                    <div class="yuga-meta">
+                        <span class="yuga-number">03</span>
+                        <span class="yuga-badge dvapara-badge">BRONZE AGE</span>
+                    </div>
+                    <h3 class="yuga-title">Dvapara Yuga</h3>
+                    <div class="yuga-duration"><i data-lucide="hourglass"></i> Duration: 864,000 Human Years</div>
+                    <p class="yuga-text">
+                        Virtue is halved. Scriptural study and rituals guide humanity. The cosmic battle of the Mahabharata takes place, and the sacred discourse of the Bhagavad Gita is spoken, laying down the eternal wisdom of selfless action.
+                    </p>
+                    <div class="yuga-highlights">
+                        <div class="hl-item">
+                            <span class="hl-icon">✦</span>
+                            <div>
+                                <strong>Core Virtue:</strong> Selfless worship (Arachana) and righteous action (Karma)
+                            </div>
+                        </div>
+                        <div class="hl-item">
+                            <span class="hl-icon">✦</span>
+                            <div>
+                                <strong>Key Avatars:</strong> Lord Krishna, Vyasa
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kali Yuga Panel -->
+            <div class="yuga-panel Kali" data-yuga="kali">
+                <div class="panel-bg-glow"></div>
+                <div class="panel-content">
+                    <div class="yuga-meta">
+                        <span class="yuga-number">04</span>
+                        <span class="yuga-badge kali-badge">IRON AGE</span>
+                    </div>
+                    <h3 class="yuga-title">Kali Yuga</h3>
+                    <div class="yuga-duration"><i data-lucide="hourglass"></i> Duration: 432,000 Human Years</div>
+                    <p class="yuga-text">
+                        The current age of conflict, darkness, and mechanical living. Goodness is reduced to one-fourth. Spiritual wisdom is hidden, but the path to liberation is simple: chanting, moral mindfulness, and inner clarity.
+                    </p>
+                    <div class="yuga-highlights">
+                        <div class="hl-item">
+                            <span class="hl-icon">✦</span>
+                            <div>
+                                <strong>Core Virtue:</strong> Charity (Dana) and chanting/devotion (Nama-Sankirtana)
+                            </div>
+                        </div>
+                        <div class="hl-item">
+                            <span class="hl-icon">✦</span>
+                            <div>
+                                <strong>Future Avatar:</strong> Kalki Avatar (Prophesied)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Temple of Wisdom (Interactive Oracle Widget) -->
+    <section class="section oracle-section" id="oracle">
+        <div class="glow-orb glow-3"></div>
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag uppercase-spaced">✦ The Sanctuary of Epiphany ✦</span>
+                <h2 class="section-title">Temple of Vedic Wisdom</h2>
+                <p class="section-desc">
+                    Need guidance? Draw a sacred wisdom card. Contemplate timeless shlokas from ancient scriptures, translating spiritual tenets into solutions for today’s challenges.
+                </p>
+            </div>
+
+            <div class="oracle-container">
+                <!-- Outer Perspective Wrapper -->
+                <div class="card-3d-wrapper">
+                    <!-- The Flip Card -->
+                    <div class="oracle-card" id="wisdom-card">
+                        <!-- Card Back -->
+                        <div class="card-face card-back">
+                            <div class="card-frame">
+                                <div class="card-symbol">
+                                    <svg viewBox="0 0 100 100" class="sacred-geo-svg">
+                                        <circle cx="50" cy="50" r="45" stroke="#d97706" stroke-width="1.5" fill="none" />
+                                        <circle cx="50" cy="50" r="35" stroke="rgba(255, 255, 255, 0.1)" stroke-width="1" fill="none" />
+                                        
+                                        <!-- Dual Intertwined Squares -->
+                                        <rect x="25" y="25" width="50" height="50" stroke="#f59e0b" stroke-width="1" fill="none" transform="rotate(0 50 50)" />
+                                        <rect x="25" y="25" width="50" height="50" stroke="#f59e0b" stroke-width="1" fill="none" transform="rotate(45 50 50)" />
+                                        
+                                        <circle cx="50" cy="50" r="10" stroke="#d97706" fill="none" />
+                                        <path d="M 50,5 L 50,95 M 5,50 L 95,50" stroke="rgba(217, 119, 6, 0.3)" stroke-width="1" />
+                                    </svg>
+                                </div>
+                                <h4 class="draw-prompt-title">Sacred Oracle</h4>
+                                <p class="draw-prompt-subtitle">Click to draw a card of infinite wisdom</p>
+                                <div class="draw-btn-container">
+                                    <span class="draw-glow-dot"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Front -->
+                        <div class="card-face card-front">
+                            <div class="card-frame">
+                                <div class="card-shloka-source" id="shloka-source">BHAGAVAD GITA 2.47</div>
+                                <div class="card-shloka-sanskrit" id="shloka-sanskrit">
+                                    कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।<br>
+                                    मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥
+                                </div>
+                                <div class="card-shloka-divider">✦ ✦ ✦</div>
+                                <div class="card-shloka-translation" id="shloka-translation">
+                                    "You have a right to perform your prescribed duties, but you are not entitled to the fruits of your actions."
+                                </div>
+                                <div class="card-shloka-wisdom" id="shloka-wisdom">
+                                    <strong class="wisdom-label">Modern Takeaway:</strong> Focus 100% of your energy on the process and the execution. Letting go of anxiety over results leads directly to peace and high performance.
+                                </div>
+                                <div class="card-footer-action">
+                                    <button class="btn-text" id="redraw-btn">
+                                        Draw Another <i data-lucide="rotate-cw"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="oracle-action-btn-wrapper">
+                    <button class="btn btn-gold glow-on-hover" id="draw-card-action-btn">
+                        Draw Wisdom Card <i data-lucide="sparkles"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mythology Legend Quiz (Interactive Gamification) -->
+    <section class="section quiz-section" id="quiz">
+        <div class="glow-orb glow-4"></div>
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag uppercase-spaced">✦ Interactive Legend Trivia ✦</span>
+                <h2 class="section-title">The Vedic Mythology Quiz</h2>
+                <p class="section-desc">
+                    Are you a true seeker of mythological secrets? Test your knowledge of ancient accounts, hidden records, and epic facts.
+                </p>
+            </div>
+
+            <div class="quiz-container">
+                <!-- Start Screen -->
+                <div class="quiz-screen active" id="quiz-start-screen">
+                    <div class="quiz-intro-card glass-panel">
+                        <div class="quiz-icon-header">
+                            <i data-lucide="award" class="gold-icon large-icon"></i>
+                        </div>
+                        <h3>Test Your Vedic Knowledge</h3>
+                        <p>Answer 5 high-yield trivia questions about the Ramayana, Mahabharata, and ancient cosmological structures. Unlock unique wisdom titles!</p>
+                        <ul class="quiz-rules-list">
+                            <li><i data-lucide="check-circle" class="text-green"></i> 5 Handcrafted Questions</li>
+                            <li><i data-lucide="check-circle" class="text-green"></i> Instant Interactive Feedback</li>
+                            <li><i data-lucide="check-circle" class="text-green"></i> Claim your final spiritual status rank</li>
+                        </ul>
+                        <button class="btn btn-gold w-full mt-4" id="start-quiz-btn">
+                            Begin Scrutiny <i data-lucide="play-circle"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Active Question Screen -->
+                <div class="quiz-screen" id="quiz-question-screen">
+                    <div class="quiz-status-bar">
+                        <span class="question-tracker">Question <strong id="current-q-num">1</strong> of 5</span>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="quiz-progress"></div>
+                        </div>
+                    </div>
+                    <div class="quiz-question-card glass-panel mt-3">
+                        <h4 class="quiz-question-text" id="question-text">Loading question text...</h4>
+                        <div class="quiz-options-group" id="quiz-options">
+                            <!-- Options generated dynamically in JS -->
+                        </div>
+                        
+                        <div class="quiz-feedback-box" id="quiz-feedback">
+                            <div class="feedback-title">
+                                <i data-lucide="info" id="feedback-icon"></i> <span id="feedback-status-text">Correct!</span>
+                            </div>
+                            <p class="feedback-explanation" id="feedback-explanation-text">Explanation goes here.</p>
+                        </div>
+
+                        <div class="quiz-next-actions">
+                            <button class="btn btn-primary" id="next-question-btn" disabled>
+                                Next Question <i data-lucide="arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Final Score Screen -->
+                <div class="quiz-screen" id="quiz-result-screen">
+                    <div class="quiz-result-card glass-panel text-center">
+                        <div class="result-badge-anim">
+                            <div class="sacred-circle-glow"></div>
+                            <i data-lucide="trophy" class="gold-icon trophy-icon"></i>
+                        </div>
+                        <h3>Your Spiritual Rank</h3>
+                        <div class="result-score">
+                            <span id="result-score-num">0</span>/5 Correct
+                        </div>
+                        <h4 class="result-rank-title text-gradient" id="result-rank-text">Vedic Novice</h4>
+                        <p class="result-rank-desc" id="result-rank-desc-text">You are beginning to grasp the infinite depths of ancient lore. Stay curious and continue exploring.</p>
+                        
+                        <div class="result-actions-group">
+                            <button class="btn btn-gold" id="restart-quiz-btn">
+                                Retake Quiz <i data-lucide="refresh-cw"></i>
+                            </button>
+                            <a href="https://www.youtube.com/@NandniVerse" target="_blank" class="btn btn-outline">
+                                Grow Wisdom on YouTube <i data-lucide="external-link"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mystic Shorts Gallery -->
+    <section class="section gallery-section" id="gallery">
+        <div class="glow-orb glow-5"></div>
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag uppercase-spaced">✦ Curated Chronicles ✦</span>
+                <h2 class="section-title">NandniVerse Video Vault</h2>
+                <p class="section-desc">
+                    Dive into our most watched high-intensity stories. Short, impactful, and loaded with profound ancient facts.
+                </p>
+            </div>
+
+            <!-- Video Grid -->
+            <div class="gallery-grid">
+                <!-- Video Card 1 -->
+                <div class="gallery-card glass-panel">
+                    <div class="card-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1590073844006-33379778ae09?q=80&w=600&auto=format&fit=crop" alt="Mahabharata Legends">
+                        <div class="card-play-overlay">
+                            <a href="https://www.youtube.com/@NandniVerse" target="_blank" class="play-btn">
+                                <i data-lucide="play"></i>
+                            </a>
+                        </div>
+                        <span class="card-duration">Shorts</span>
+                    </div>
+                    <div class="card-info">
+                        <span class="card-category">MAHABHARAT</span>
+                        <h4 class="card-title">The Unsolved Mysteries of Ashwatthama</h4>
+                        <p class="card-excerpt">Is the legendary warrior of Mahabharat still walking the earth in search of redemption? Let's decode the records.</p>
+                        <a href="https://www.youtube.com/@NandniVerse" target="_blank" class="card-link">Watch on YouTube <i data-lucide="chevron-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Video Card 2 -->
+                <div class="gallery-card glass-panel">
+                    <div class="card-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1609137144814-7df35942f77b?q=80&w=600&auto=format&fit=crop" alt="Ramayana Secrets">
+                        <div class="card-play-overlay">
+                            <a href="https://www.youtube.com/@NandniVerse" target="_blank" class="play-btn">
+                                <i data-lucide="play"></i>
+                            </a>
+                        </div>
+                        <span class="card-duration">Shorts</span>
+                    </div>
+                    <div class="card-info">
+                        <span class="card-category">RAMAYANA</span>
+                        <h4 class="card-title">How Ravana Got His Ten Heads</h4>
+                        <p class="card-excerpt">A profound look into Ravana's ultimate penance to Lord Shiva, and the deep metaphysical meaning of his ten heads.</p>
+                        <a href="https://www.youtube.com/@NandniVerse" target="_blank" class="card-link">Watch on YouTube <i data-lucide="chevron-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Video Card 3 -->
+                <div class="gallery-card glass-panel">
+                    <div class="card-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=600&auto=format&fit=crop" alt="Vedic Science">
+                        <div class="card-play-overlay">
+                            <a href="https://www.youtube.com/@NandniVerse" target="_blank" class="play-btn">
+                                <i data-lucide="play"></i>
+                            </a>
+                        </div>
+                        <span class="card-duration">Shorts</span>
+                    </div>
+                    <div class="card-info">
+                        <span class="card-category">VEDIC WISDOM</span>
+                        <h4 class="card-title">The Scientific Secrets in Hanuman Chalisa</h4>
+                        <p class="card-excerpt">How did Tulsidas accurately calculate the distance between the Earth and the Sun in the 16th century? Let's check.</p>
+                        <a href="https://www.youtube.com/@NandniVerse" target="_blank" class="card-link">Watch on YouTube <i data-lucide="chevron-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo footer-logo">
+                        <span class="logo-accent">✦</span> NANDNIVERSE
+                    </a>
+                    <p class="footer-desc">
+                        A modern digital sanctuary exploring ancient scriptures, epic moral dilemmas, and cosmic chronicles. Connecting current generations with immortal Indian heritage.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="https://www.youtube.com/@NandniVerse" target="_blank" class="social-icon" aria-label="YouTube"><i data-lucide="youtube"></i></a>
+                        <a href="https://www.instagram.com/nandni_verse" target="_blank" class="social-icon" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links-col">
+                    <h5 class="footer-heading">Navigate</h5>
+                    <ul class="footer-links">
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#yugas">The Yugas</a></li>
+                        <li><a href="#oracle">Temple of Wisdom</a></li>
+                        <li><a href="#quiz">Mythology Quiz</a></li>
+                        <li><a href="#gallery">Video Gallery</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-newsletter">
+                    <h5 class="footer-heading">Join The Circle</h5>
+                    <p class="newsletter-desc">Receive curated spiritual lessons, shloka breakdowns, and exclusive mythological artwork directly in your inbox.</p>
+                    <form class="newsletter-form" id="newsletter-form">
+                        <input type="email" placeholder="Your sacred email address..." class="newsletter-input" required id="newsletter-email">
+                        <button type="submit" class="btn btn-gold btn-icon-only" aria-label="Subscribe to newsletter">
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </form>
+                    <div class="newsletter-feedback" id="newsletter-success">✦ Thank you. You are added to the cosmic circle. ✦</div>
+                </div>
+            </div>
+
+            <div class="footer-bottom text-center">
+                <p>&copy; 2026 NandniVerse. All Rights Reserved. Built with ancient dedication and modern technology.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP & ScrollTrigger Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <!-- Application Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>
